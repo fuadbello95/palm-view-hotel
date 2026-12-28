@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palm View Hotel &amp; Suites — Tropical Luxury</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        palm: {
+                            950: '#071f17',
+                            900: '#0d3326',
+                            800: '#144736',
+                            700: '#1e634c',
+                        },
+                        gold: {
+                            300: '#e6c875',
+                            400: '#d4af37',
+                            500: '#b89428',
+                            600: '#9a7a1e',
+                        },
+                        cream: '#f9f7f2',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth slide-down transition for the Request a Room panel */
+        .panel-transition {
+            transition: max-height 0.45s ease, opacity 0.35s ease;
+        }
+
+        /* Clean print styling so only the receipt prints */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receipt-print-area, #receipt-print-area * {
+                visibility: visible;
+            }
+            #receipt-print-area {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 2rem;
+                background: #ffffff;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-palm-950 font-sans antialiased selection:bg-gold-400 selection:text-palm-950">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-palm-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-400 group-hover:bg-gold-400 group-hover:text-palm-950 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-12c-3-4-8-3-9 1 3-1 6 0 9 2m0-3c3-4 8-3 9 1-3-1-6 0-9 2" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-serif text-xl font-bold tracking-wide text-cream block leading-none">Palm View</span>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-medium">Hotel &amp; Suites</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cream/85">
+                <a href="#home" class="hover:text-gold-400 transition-colors">Home</a>
+                <a href="#rooms" class="hover:text-gold-400 transition-colors">Rooms &amp; Suites</a>
+                <a href="#amenities" class="hover:text-gold-400 transition-colors">Amenities</a>
+                <button type="button" onclick="openFeaturesModal()" class="px-5 py-2.5 rounded-full bg-gold-400 text-palm-950 font-semibold hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/20">
+                    Room Features
+                </button>
+            </nav>
+
+            <!-- Mobile CTA -->
+            <button type="button" onclick="openFeaturesModal()" class="md:hidden px-4 py-2 rounded-full bg-gold-400 text-palm-950 text-xs font-semibold">
+                Room Features
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[85vh] flex items-center pt-20 overflow-hidden bg-palm-950">
+        <!-- Background Image with Gradient Overlay -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=80"
+                 onerror="this.src='https://placehold.co/1920x1080/071f17/d4af37?text=Palm+View+Hotel'"
+                 alt="Palm View Luxury Resort Pool"
+                 class="w-full h-full object-cover opacity-45">
+            <div class="absolute inset-0 bg-gradient-to-r from-palm-950 via-palm-950/75 to-palm-950/30"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
+            <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-400 text-xs font-semibold uppercase tracking-widest mb-6">
+                    Tropical Sanctuary &amp; Modern Elegance
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cream leading-tight mb-6">
+                    Escape to Serenity at <span class="text-gold-400 italic">Palm View</span>
+                </h1>
+                <p class="text-base sm:text-lg text-cream/80 leading-relaxed mb-8">
+                    Experience timeless comfort surrounded by lush palms, serene pools, and bespoke hospitality. Reserve your stay effortlessly as a new or returning guest.
+                </p>
+            </div>
+
+            <!-- Rooms Showcase Section (Directly Above Request a Room & Explore Suites) -->
+            <div id="rooms" class="mb-10 pt-2">
+                <div class="mb-6">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 block mb-1">Accommodations</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cream">Rooms &amp; Suites</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Standard Palm Room -->
+                    <div class="bg-white/95 backdrop-blur-sm text-palm-950 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-gold-400/20 flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/0d3326/d4af37?text=Standard+Room'"
+                                 alt="Standard Palm Room" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-palm-950/85 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                                ₦120,000 / night
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="font-serif text-lg font-bold text-palm-950 mb-1.5">Standard Palm Room</h3>
+                            <p class="text-xs text-palm-900/75 mb-4 flex-grow">Cozy queen bed, private balcony overlooking the courtyard, and high-speed Wi-Fi.</p>
+                            <button type="button" onclick="openFeaturesModal('Standard Palm Room')"
+                                    class="w-full py-2.5 rounded-xl bg-palm-950 text-cream text-xs font-semibold hover:bg-palm-800 transition-colors">
+                                Check Features
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Deluxe Garden View -->
+                    <div class="bg-white/95 backdrop-blur-sm text-palm-950 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-gold-400/20 flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/0d3326/d4af37?text=Deluxe+Garden+View'"
+                                 alt="Deluxe Garden View" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-palm-950/85 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                                ₦185,000 / night
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="font-serif text-lg font-bold text-palm-950 mb-1.5">Deluxe Garden View</h3>
+                            <p class="text-xs text-palm-900/75 mb-4 flex-grow">Spacious king suite with lush botanical terrace views, rainfall shower, and smart TV.</p>
+                            <button type="button" onclick="openFeaturesModal('Deluxe Garden View')"
+                                    class="w-full py-2.5 rounded-xl bg-palm-950 text-cream text-xs font-semibold hover:bg-palm-800 transition-colors">
+                                Check Features
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Executive Suite -->
+                    <div class="bg-white/95 backdrop-blur-sm text-palm-950 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-gold-400/20 flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/0d3326/d4af37?text=Executive+Suite'"
+                                 alt="Executive Suite" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-palm-950/85 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                                ₦290,000 / night
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="font-serif text-lg font-bold text-palm-950 mb-1.5">Executive Suite</h3>
+                            <p class="text-xs text-palm-900/75 mb-4 flex-grow">Separate living lounge, soaking tub, executive workspace, and complimentary breakfast.</p>
+                            <button type="button" onclick="openFeaturesModal('Executive Suite')"
+                                    class="w-full py-2.5 rounded-xl bg-palm-950 text-cream text-xs font-semibold hover:bg-palm-800 transition-colors">
+                                Check Features
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presidential Villa -->
+                    <div class="bg-white/95 backdrop-blur-sm text-palm-950 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 border border-gold-400/20 flex flex-col">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80"
+                                 onerror="this.src='https://placehold.co/800x600/0d3326/d4af37?text=Presidential+Villa'"
+                                 alt="Presidential Villa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-palm-950/85 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+                                ₦540,000 / night
+                            </span>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <h3 class="font-serif text-lg font-bold text-palm-950 mb-1.5">Presidential Villa</h3>
+                            <p class="text-xs text-palm-900/75 mb-4 flex-grow">Private plunge pool, dedicated butler service, panoramic deck, and airport chauffeur.</p>
+                            <button type="button" onclick="openFeaturesModal('Presidential Villa')"
+                                    class="w-full py-2.5 rounded-xl bg-palm-950 text-cream text-xs font-semibold hover:bg-palm-800 transition-colors">
+                                Check Features
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Actions -->
+            <div class="flex flex-wrap gap-4 items-center">
+                <button type="button" id="hero-request-btn" onclick="toggleBookingPanel()"
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold-400 text-palm-950 font-semibold hover:bg-gold-300 transition-all shadow-xl shadow-gold-400/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Request a Room</span>
+                    <svg id="hero-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <a href="#rooms" class="px-7 py-3.5 rounded-full border border-cream/30 text-cream font-medium hover:bg-white/10 transition-all">
+                    Explore Suites
+                </a>
+            </div>
+
+            <!-- Collapsible Booking / Room Request Panel Directly Under Hero Buttons -->
+            <div id="booking" class="mt-10 hidden">
+                <div class="max-w-4xl bg-white rounded-3xl shadow-2xl border border-gold-400/30 overflow-hidden text-palm-950">
+                    <!-- Panel Header -->
+                    <div class="flex items-center justify-between px-6 sm:px-8 py-5 bg-palm-950 text-cream">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400 block">Reservations</span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Request Your Room</h2>
+                        </div>
+                        <button type="button" onclick="toggleBookingPanel()" aria-label="Close booking form"
+                                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-cream transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- New User / Old User Tabs -->
+                    <div class="grid grid-cols-2 bg-palm-950/5 p-2 gap-2">
+                        <button type="button" id="tab-new" onclick="switchUserTab('New User')"
+                                class="py-3 rounded-2xl text-sm font-semibold transition-all bg-palm-950 text-gold-400 shadow">
+                            New User
+                        </button>
+                        <button type="button" id="tab-existing" onclick="switchUserTab('Existing User')"
+                                class="py-3 rounded-2xl text-sm font-semibold transition-all text-palm-900/70 hover:text-palm-950">
+                            Old / Existing User
+                        </button>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <!-- Existing User Lookup Helper -->
+                        <div id="existing-lookup-box" class="hidden mb-6 p-5 rounded-2xl bg-palm-950/5 border border-palm-900/10">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-palm-900 mb-2">
+                                Returning Guest Quick Lookup
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="tel" id="lookup-phone" placeholder="Enter your registered phone number"
+                                       class="flex-1 px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                <button type="button" onclick="lookupGuest()"
+                                        class="px-6 py-3 rounded-xl bg-palm-900 text-gold-400 font-semibold text-sm hover:bg-palm-800 transition-colors whitespace-nowrap">
+                                    Find My Profile
+                                </button>
+                            </div>
+                            <p id="lookup-message" class="text-xs mt-2 hidden"></p>
+                            <p class="text-[11px] text-palm-900/55 mt-2">
+                                Demo guest phone: <button type="button" onclick="fillDemoGuest()" class="underline font-semibold text-palm-800">08012345678</button> (auto-saves new guests).
+                            </p>
+                        </div>
+
+                        <!-- Room Request Form -->
+                        <form id="booking-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="guest-name" class="block text-sm font-semibold text-palm-950 mb-1.5">Full Name</label>
+                                    <input type="text" id="guest-name" required placeholder="e.g. Amina Bello"
+                                           class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="guest-phone" class="block text-sm font-semibold text-palm-950 mb-1.5">Phone Number</label>
+                                    <input type="tel" id="guest-phone" required placeholder="e.g. 08012345678"
+                                           class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="room-type" class="block text-sm font-semibold text-palm-950 mb-1.5">Room Type</label>
+                                <select id="room-type" required onchange="updateEstimate()"
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm cursor-pointer">
+                                    <option value="Standard Palm Room">Standard Palm Room — ₦120,000 / night</option>
+                                    <option value="Deluxe Garden View">Deluxe Garden View — ₦185,000 / night</option>
+                                    <option value="Executive Suite">Executive Suite — ₦290,000 / night</option>
+                                    <option value="Presidential Villa">Presidential Villa — ₦540,000 / night</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="check-in" class="block text-sm font-semibold text-palm-950 mb-1.5">Check-In Date</label>
+                                    <input type="date" id="check-in" required onchange="updateEstimate()"
+                                           class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="check-out" class="block text-sm font-semibold text-palm-950 mb-1.5">Check-Out Date</label>
+                                    <input type="date" id="check-out" required onchange="updateEstimate()"
+                                           class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <!-- Coupon Code Input -->
+                            <div class="p-4 rounded-2xl bg-cream border border-palm-950/10">
+                                <label for="coupon-input" class="block text-xs font-bold uppercase tracking-wider text-palm-900 mb-2">
+                                    Have a Coupon Code?
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2.5">
+                                    <input type="text" id="coupon-input" placeholder="Enter code (e.g. PALM10)"
+                                           class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 bg-white uppercase focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
+                                    <button type="button" onclick="applyCoupon()"
+                                            class="px-5 py-2.5 rounded-xl bg-palm-950 text-gold-400 text-sm font-semibold hover:bg-palm-800 transition-colors">
+                                        Apply Code
+                                    </button>
+                                    <button type="button" id="remove-coupon-btn" onclick="removeCoupon()"
+                                            class="hidden px-4 py-2.5 rounded-xl border border-red-300 text-red-600 text-sm font-semibold hover:bg-red-50 transition-colors">
+                                        Remove
+                                    </button>
+                                </div>
+                                <p id="coupon-message" class="text-xs mt-2 hidden"></p>
+                                <div class="flex flex-wrap gap-2 mt-2.5">
+                                    <span class="text-[11px] text-palm-900/55 self-center">Try:</span>
+                                    <button type="button" onclick="quickCoupon('PALM10')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-palm-950/15 text-palm-900 hover:border-gold-500 font-medium">PALM10 (10% off)</button>
+                                    <button type="button" onclick="quickCoupon('WELCOME20')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-palm-950/15 text-palm-900 hover:border-gold-500 font-medium">WELCOME20 (20% off)</button>
+                                    <button type="button" onclick="quickCoupon('VIP50')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white border border-palm-950/15 text-palm-900 hover:border-gold-500 font-medium">VIP50 (₦50,000 off)</button>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Estimate Summary -->
+                            <div class="p-5 rounded-2xl bg-palm-950 text-cream flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold mb-1">Estimated Stay Summary</p>
+                                    <p id="summary-nights" class="text-sm text-cream/85">Select check-in &amp; check-out dates to calculate total.</p>
+                                    <p id="summary-discount" class="text-xs text-emerald-300 mt-1 hidden"></p>
+                                </div>
+                                <div class="sm:text-right">
+                                    <span class="text-xs text-cream/60 block">Estimated Total</span>
+                                    <span id="summary-subtotal-strike" class="text-xs text-cream/50 line-through mr-1 hidden"></span>
+                                    <span id="summary-total" class="font-serif text-2xl sm:text-3xl font-bold text-gold-400">₦0</span>
+                                </div>
+                            </div>
+
+                            <!-- Form Error Message (No alert()) -->
+                            <p id="form-error" class="text-sm text-red-600 font-medium hidden"></p>
+
+                            <!-- Book Now Button -->
+                            <button type="submit"
+                                    class="w-full py-4 rounded-xl bg-gold-400 text-palm-950 font-bold text-base hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/25">
+                                Book Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotel Welcome Section -->
+    <section class="py-16 lg:py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-palm-950/10">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80"
+                     onerror="this.src='https://placehold.co/1600x800/0d3326/d4af37?text=Welcome+to+Palm+View+Hotel'"
+                     alt="Guests arriving with luggage walking towards Palm View Hotel entrance"
+                     class="w-full h-[380px] sm:h-[460px] object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-palm-950/85 via-palm-950/20 to-transparent flex items-end">
+                    <div class="p-6 sm:p-10 text-cream max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 block mb-2">Warm Arrivals</span>
+                        <h2 class="font-serif text-2xl sm:text-4xl font-bold mb-2">Step Into Comfort at Palm View</h2>
+                        <p class="text-sm sm:text-base text-cream/85">From the moment you arrive at our doors, our concierge team is ready to make your stay effortless.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Strip -->
+    <section id="amenities" class="py-16 bg-palm-950 text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-serif font-semibold text-lg">Infinity Pool</h4>
+                    <p class="text-xs text-cream/65 mt-1">Heated year-round</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h4 class="font-serif font-semibold text-lg">Fine Dining</h4>
+                    <p class="text-xs text-cream/65 mt-1">Local &amp; continental</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                        </svg>
+                    </div>
+                    <h4 class="font-serif font-semibold text-lg">Fiber Wi-Fi</h4>
+                    <p class="text-xs text-cream/65 mt-1">Complimentary</p>
+                </div>
+                <div class="p-4">
+                    <div class="w-12 h-12 rounded-2xl bg-gold-400/15 text-gold-400 flex items-center justify-center mx-auto mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h4 class="font-serif font-semibold text-lg">24/7 Concierge</h4>
+                    <p class="text-xs text-cream/65 mt-1">Private security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-palm-950 text-cream/70 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-serif text-lg font-bold text-cream">Palm View</span>
+                <span class="text-gold-400 text-xs uppercase tracking-widest">Hotel &amp; Suites</span>
+            </div>
+            <p>&copy; 2026 Palm View Hotel &amp; Suites. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Room Features Modal -->
+    <div id="features-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gold-400/30">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-palm-950/10">
+                <div>
+                    <span id="features-modal-label" class="text-[11px] font-bold uppercase tracking-[0.2em] text-palm-700 block">Suite Comparison</span>
+                    <h3 id="features-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-palm-950">Room Features &amp; Amenities</h3>
+                </div>
+                <button type="button" onclick="closeFeaturesModal()" aria-label="Close room features"
+                        class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Single-Room Focused View (shown when clicking "Check Features" on a specific room card) -->
+            <div id="single-room-features" class="hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <img id="srf-img" src="" alt="" class="w-full h-64 object-cover rounded-2xl shadow-md">
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h4 id="srf-name" class="font-serif text-2xl font-bold text-palm-950"></h4>
+                            <span id="srf-price" class="text-xs font-bold px-3 py-1 rounded-full bg-palm-950 text-gold-400 whitespace-nowrap"></span>
+                        </div>
+                        <p id="srf-meta" class="text-xs font-semibold text-palm-700 mb-4"></p>
+                        <ul id="srf-list" class="text-sm text-palm-900/85 space-y-2.5 mb-6"></ul>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" id="srf-book-btn"
+                                    class="flex-1 py-3 rounded-xl bg-gold-400 text-palm-950 text-sm font-bold hover:bg-gold-300 transition-colors">
+                                Book This Room
+                            </button>
+                            <button type="button" onclick="openFeaturesModal()"
+                                    class="px-5 py-3 rounded-xl border border-palm-950/20 text-palm-950 text-sm font-semibold hover:bg-cream transition-colors">
+                                Compare All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Rooms Comparison View -->
+            <div id="all-rooms-features" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Standard Palm Room Features -->
+                <div class="p-5 rounded-2xl bg-cream border border-palm-950/10 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif text-xl font-bold text-palm-950">Standard Palm Room</h4>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-palm-950 text-gold-400">₦120,000 / night</span>
+                    </div>
+                    <p class="text-xs text-palm-900/60 mb-3">32 m² &bull; Up to 2 Guests &bull; Queen Bed</p>
+                    <ul class="text-sm text-palm-900/80 space-y-2 mb-5 flex-grow">
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Private courtyard balcony</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> High-speed fiber Wi-Fi</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Walk-in shower &amp; luxury toiletries</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> 43" Smart TV &amp; air conditioning</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Coffee &amp; tea station + mini-fridge</li>
+                    </ul>
+                    <button type="button" onclick="closeFeaturesModal(); selectRoom('Standard Palm Room');"
+                            class="w-full py-2.5 rounded-xl bg-palm-950 text-gold-400 text-xs font-semibold hover:bg-palm-800 transition-colors">
+                        Select Standard Palm Room
+                    </button>
+                </div>
+
+                <!-- Deluxe Garden View Features -->
+                <div class="p-5 rounded-2xl bg-cream border border-palm-950/10 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif text-xl font-bold text-palm-950">Deluxe Garden View</h4>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-palm-950 text-gold-400">₦185,000 / night</span>
+                    </div>
+                    <p class="text-xs text-palm-900/60 mb-3">45 m² &bull; Up to 2 Guests &bull; King Bed</p>
+                    <ul class="text-sm text-palm-900/80 space-y-2 mb-5 flex-grow">
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Lush botanical terrace view</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Rainfall shower &amp; plush bathrobes</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> 55" Smart TV with streaming</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Stocked minibar &amp; espresso machine</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Complimentary pool access</li>
+                    </ul>
+                    <button type="button" onclick="closeFeaturesModal(); selectRoom('Deluxe Garden View');"
+                            class="w-full py-2.5 rounded-xl bg-palm-950 text-gold-400 text-xs font-semibold hover:bg-palm-800 transition-colors">
+                        Select Deluxe Garden View
+                    </button>
+                </div>
+
+                <!-- Executive Suite Features -->
+                <div class="p-5 rounded-2xl bg-cream border border-palm-950/10 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif text-xl font-bold text-palm-950">Executive Suite</h4>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-palm-950 text-gold-400">₦290,000 / night</span>
+                    </div>
+                    <p class="text-xs text-palm-900/60 mb-3">68 m² &bull; Up to 3 Guests &bull; King Bed + Lounge</p>
+                    <ul class="text-sm text-palm-900/80 space-y-2 mb-5 flex-grow">
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Separate living lounge &amp; workspace</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Deep soaking tub &amp; rainfall shower</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Complimentary daily breakfast</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Priority check-in &amp; late check-out</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> In-room dining discount (15%)</li>
+                    </ul>
+                    <button type="button" onclick="closeFeaturesModal(); selectRoom('Executive Suite');"
+                            class="w-full py-2.5 rounded-xl bg-palm-950 text-gold-400 text-xs font-semibold hover:bg-palm-800 transition-colors">
+                        Select Executive Suite
+                    </button>
+                </div>
+
+                <!-- Presidential Villa Features -->
+                <div class="p-5 rounded-2xl bg-cream border border-gold-400/50 flex flex-col">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-serif text-xl font-bold text-palm-950">Presidential Villa</h4>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-gold-400 text-palm-950">₦540,000 / night</span>
+                    </div>
+                    <p class="text-xs text-palm-900/60 mb-3">140 m² &bull; Up to 4 Guests &bull; 2 King Bedrooms</p>
+                    <ul class="text-sm text-palm-900/80 space-y-2 mb-5 flex-grow">
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Private plunge pool &amp; panoramic deck</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Dedicated 24/7 butler service</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Complimentary airport chauffeur</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Full gourmet kitchen &amp; dining room</li>
+                        <li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> Private spa treatment session</li>
+                    </ul>
+                    <button type="button" onclick="closeFeaturesModal(); selectRoom('Presidential Villa');"
+                            class="w-full py-2.5 rounded-xl bg-gold-400 text-palm-950 text-xs font-bold hover:bg-gold-300 transition-colors">
+                        Select Presidential Villa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 1: Payment Method Modal -->
+    <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-palm-700">Checkout</span>
+                    <h3 class="font-serif text-2xl font-bold text-palm-950">Select Payment Method</h3>
+                </div>
+                <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-4 mb-5 flex items-center justify-between">
+                <span class="text-sm text-palm-900/70">Amount Due</span>
+                <span id="pay-amount-due" class="font-serif text-2xl font-bold text-palm-950">₦0</span>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="space-y-3 mb-6">
+                <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-palm-950 bg-palm-950/5 cursor-pointer transition-all" id="opt-card">
+                    <input type="radio" name="payment-method" value="Card Payment" checked onchange="highlightPaymentOption()" class="accent-palm-950 w-4 h-4">
+                    <div>
+                        <span class="block text-sm font-semibold text-palm-950">Card Payment</span>
+                        <span class="block text-xs text-palm-900/60">Visa, Mastercard, Verve</span>
+                    </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-4 rounded-2xl border border-gray-200 hover:border-palm-900/40 cursor-pointer transition-all" id="opt-transfer">
+                    <input type="radio" name="payment-method" value="Bank Transfer" onchange="highlightPaymentOption()" class="accent-palm-950 w-4 h-4">
+                    <div>
+                        <span class="block text-sm font-semibold text-palm-950">Bank Transfer</span>
+                        <span class="block text-xs text-palm-900/60">Instant confirmation to hotel account</span>
+                    </div>
+                </label>
+
+                <label class="flex items-center gap-3 p-4 rounded-2xl border border-gray-200 hover:border-palm-900/40 cursor-pointer transition-all" id="opt-hotel">
+                    <input type="radio" name="payment-method" value="Pay at Hotel" onchange="highlightPaymentOption()" class="accent-palm-950 w-4 h-4">
+                    <div>
+                        <span class="block text-sm font-semibold text-palm-950">Pay at Hotel</span>
+                        <span class="block text-xs text-palm-900/60">Settle at check-in desk</span>
+                    </div>
+                </label>
+            </div>
+
+            <button type="button" onclick="confirmPayment()"
+                    class="w-full py-3.5 rounded-xl bg-gold-400 text-palm-950 font-bold hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/20">
+                Confirm Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Step 2: Printable Receipt Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
+        <div id="receipt-print-area" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30">
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 rounded-full bg-palm-950 text-gold-400 flex items-center justify-center mx-auto mb-3 no-print">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-palm-700 block">Official Payment Receipt</span>
+                <h3 class="font-serif text-2xl font-bold text-palm-950">Palm View Hotel &amp; Suites</h3>
+                <p class="text-xs text-palm-900/60 mt-1">Ref: <span id="conf-ref" class="font-bold text-palm-950"></span> &bull; <span id="conf-date"></span></p>
+            </div>
+
+            <div class="text-left bg-cream rounded-2xl p-5 space-y-2 text-sm mb-6 border border-palm-950/5">
+                <div class="flex justify-between"><span class="text-palm-900/60">Guest Type:</span><span id="conf-status" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Name:</span><span id="conf-name" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Phone:</span><span id="conf-phone" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Room:</span><span id="conf-room" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Check-In:</span><span id="conf-checkin" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Check-Out:</span><span id="conf-checkout" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Duration:</span><span id="conf-nights" class="font-semibold text-palm-950"></span></div>
+                <div class="flex justify-between"><span class="text-palm-900/60">Payment Method:</span><span id="conf-payment" class="font-semibold text-palm-950"></span></div>
+                <div class="border-t border-palm-950/10 pt-2 flex justify-between">
+                    <span class="text-palm-900/60">Subtotal:</span>
+                    <span id="conf-subtotal" class="font-medium text-palm-950"></span>
+                </div>
+                <div id="conf-discount-row" class="hidden flex justify-between text-emerald-700">
+                    <span>Discount (<span id="conf-coupon-code"></span>):</span>
+                    <span id="conf-discount"></span>
+                </div>
+                <div class="border-t border-palm-950/10 pt-2.5 flex justify-between text-base">
+                    <span class="font-bold text-palm-950">Total Paid:</span>
+                    <span id="conf-total" class="font-serif font-bold text-palm-900"></span>
+                </div>
+            </div>
+
+            <div class="flex gap-3 no-print">
+                <button type="button" onclick="window.print()"
+                        class="flex-1 py-3 rounded-xl bg-gold-400 text-palm-950 font-bold hover:bg-gold-300 transition-colors">
+                    Print Receipt
+                </button>
+                <button type="button" onclick="closeModal()"
+                        class="flex-1 py-3 rounded-xl bg-palm-950 text-gold-400 font-semibold hover:bg-palm-800 transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Room nightly rates (NGN)
+        const ROOM_RATES = {
+            'Standard Palm Room': 120000,
+            'Deluxe Garden View': 185000,
+            'Executive Suite': 290000,
+            'Presidential Villa': 540000
+        };
+
+        // Detailed room features for the "Check Features" modal
+        const ROOM_DETAILS = {
+            'Standard Palm Room': {
+                img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
+                meta: '32 m² • Up to 2 Guests • Queen Bed',
+                features: [
+                    'Private courtyard balcony',
+                    'High-speed fiber Wi-Fi',
+                    'Walk-in shower & luxury toiletries',
+                    '43" Smart TV & air conditioning',
+                    'Coffee & tea station + mini-fridge'
+                ]
+            },
+            'Deluxe Garden View': {
+                img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
+                meta: '45 m² • Up to 2 Guests • King Bed',
+                features: [
+                    'Lush botanical terrace view',
+                    'Rainfall shower & plush bathrobes',
+                    '55" Smart TV with streaming',
+                    'Stocked minibar & espresso machine',
+                    'Complimentary pool access'
+                ]
+            },
+            'Executive Suite': {
+                img: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80',
+                meta: '68 m² • Up to 3 Guests • King Bed + Lounge',
+                features: [
+                    'Separate living lounge & workspace',
+                    'Deep soaking tub & rainfall shower',
+                    'Complimentary daily breakfast',
+                    'Priority check-in & late check-out',
+                    'In-room dining discount (15%)'
+                ]
+            },
+            'Presidential Villa': {
+                img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80',
+                meta: '140 m² • Up to 4 Guests • 2 King Bedrooms',
+                features: [
+                    'Private plunge pool & panoramic deck',
+                    'Dedicated 24/7 butler service',
+                    'Complimentary airport chauffeur',
+                    'Full gourmet kitchen & dining room',
+                    'Private spa treatment session'
+                ]
+            }
+        };
+
+        // Available coupon codes
+        const COUPONS = {
+            'PALM10': { type: 'percent', value: 10, label: '10% off' },
+            'WELCOME20': { type: 'percent', value: 20, label: '20% off' },
+            'VIP50': { type: 'fixed', value: 50000, label: '₦50,000 off' }
+        };
+
+        // Currency formatter (NGN)
+        const ngnFormatter = new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        });
+
+        function formatNGN(amount) {
+            return ngnFormatter.format(amount);
+        }
+
+        // State
+        let currentUserStatus = 'New User';
+        let appliedCoupon = null;
+        let pendingBooking = null;
+
+        // Seed demo guest in localStorage
+        try {
+            const existing = JSON.parse(localStorage.getItem('palmViewGuests') || '[]');
+            if (!existing.some(g => g.phone === '08012345678')) {
+                existing.push({
+                    name: 'Chidi Okafor',
+                    phone: '08012345678',
+                    lastRoom: 'Executive Suite',
+                    updatedAt: new Date().toISOString()
+                });
+                localStorage.setItem('palmViewGuests', JSON.stringify(existing));
+            }
+        } catch (e) {
+            console.warn('localStorage unavailable:', e);
+        }
+
+        // Toggle booking panel directly under Hero buttons
+        function toggleBookingPanel() {
+            const panel = document.getElementById('booking');
+            const chevron = document.getElementById('hero-chevron');
+            const isHidden = panel.classList.contains('hidden');
+
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Open booking panel and optionally scroll to it
+        function openBookingPanel(scroll = false) {
+            const panel = document.getElementById('booking');
+            const chevron = document.getElementById('hero-chevron');
+            panel.classList.remove('hidden');
+            chevron.classList.add('rotate-180');
+            if (scroll) {
+                setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+            }
+        }
+
+        // Switch between New User and Existing User tabs
+        function switchUserTab(status) {
+            currentUserStatus = status;
+            const tabNew = document.getElementById('tab-new');
+            const tabExisting = document.getElementById('tab-existing');
+            const lookupBox = document.getElementById('existing-lookup-box');
+
+            if (status === 'New User') {
+                tabNew.className = 'py-3 rounded-2xl text-sm font-semibold transition-all bg-palm-950 text-gold-400 shadow';
+                tabExisting.className = 'py-3 rounded-2xl text-sm font-semibold transition-all text-palm-900/70 hover:text-palm-950';
+                lookupBox.classList.add('hidden');
+            } else {
+                tabExisting.className = 'py-3 rounded-2xl text-sm font-semibold transition-all bg-palm-950 text-gold-400 shadow';
+                tabNew.className = 'py-3 rounded-2xl text-sm font-semibold transition-all text-palm-900/70 hover:text-palm-950';
+                lookupBox.classList.remove('hidden');
+            }
+        }
+
+        // Lookup returning guest by phone number
+        function lookupGuest() {
+            const phoneInput = document.getElementById('lookup-phone').value.trim();
+            const msgEl = document.getElementById('lookup-message');
+            msgEl.classList.remove('hidden');
+
+            if (!phoneInput) {
+                msgEl.textContent = 'Please enter a phone number to search.';
+                msgEl.className = 'text-xs mt-2 text-red-600';
+                return;
+            }
+
+            try {
+                const guests = JSON.parse(localStorage.getItem('palmViewGuests') || '[]');
+                const found = guests.find(g => g.phone === phoneInput);
+                if (found) {
+                    document.getElementById('guest-name').value = found.name;
+                    document.getElementById('guest-phone').value = found.phone;
+                    if (found.lastRoom) {
+                        document.getElementById('room-type').value = found.lastRoom;
+                        updateEstimate();
+                    }
+                    msgEl.textContent = `Welcome back, ${found.name}! Your details have been auto-filled.`;
+                    msgEl.className = 'text-xs mt-2 text-emerald-700 font-medium';
+                } else {
+                    msgEl.textContent = 'No profile found for that phone number. Please fill in your details below.';
+                    msgEl.className = 'text-xs mt-2 text-amber-700';
+                }
+            } catch (e) {
+                msgEl.textContent = 'Unable to access saved guest profiles.';
+                msgEl.className = 'text-xs mt-2 text-red-600';
+            }
+        }
+
+        function fillDemoGuest() {
+            document.getElementById('lookup-phone').value = '08012345678';
+            lookupGuest();
+        }
+
+        // Select room from showcase or features modal
+        function selectRoom(roomName) {
+            document.getElementById('room-type').value = roomName;
+            openBookingPanel(true);
+            updateEstimate();
+        }
+
+        // Coupon code helpers
+        function quickCoupon(code) {
+            document.getElementById('coupon-input').value = code;
+            applyCoupon();
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('coupon-message');
+            const removeBtn = document.getElementById('remove-coupon-btn');
+            msgEl.classList.remove('hidden');
+
+            if (COUPONS[code]) {
+                appliedCoupon = { code, ...COUPONS[code] };
+                msgEl.textContent = `Coupon ${code} applied (${appliedCoupon.label}).`;
+                msgEl.className = 'text-xs mt-2 text-emerald-700 font-semibold';
+                removeBtn.classList.remove('hidden');
+            } else {
+                appliedCoupon = null;
+                msgEl.textContent = 'Invalid coupon code. Try PALM10, WELCOME20, or VIP50.';
+                msgEl.className = 'text-xs mt-2 text-red-600';
+                removeBtn.classList.add('hidden');
+            }
+            updateEstimate();
+        }
+
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById('coupon-input').value = '';
+            document.getElementById('coupon-message').classList.add('hidden');
+            document.getElementById('remove-coupon-btn').classList.add('hidden');
+            updateEstimate();
+        }
+
+        // Calculate stay estimate with optional coupon discount
+        function updateEstimate() {
+            const checkInVal = document.getElementById('check-in').value;
+            const checkOutVal = document.getElementById('check-out').value;
+            const roomType = document.getElementById('room-type').value;
+            const nightsEl = document.getElementById('summary-nights');
+            const totalEl = document.getElementById('summary-total');
+            const strikeEl = document.getElementById('summary-subtotal-strike');
+            const discountEl = document.getElementById('summary-discount');
+            const rate = ROOM_RATES[roomType] || 120000;
+
+            if (!checkInVal || !checkOutVal) {
+                nightsEl.textContent = 'Select check-in & check-out dates to calculate total.';
+                totalEl.textContent = '₦0';
+                strikeEl.classList.add('hidden');
+                discountEl.classList.add('hidden');
+                return null;
+            }
+
+            const start = new Date(checkInVal);
+            const end = new Date(checkOutVal);
+            const diffDays = Math.round((end - start) / (1000 * 60 * 60 * 24));
+
+            if (diffDays <= 0) {
+                nightsEl.textContent = 'Check-out date must be after check-in date.';
+                totalEl.textContent = '₦0';
+                strikeEl.classList.add('hidden');
+                discountEl.classList.add('hidden');
+                return null;
+            }
+
+            const subtotal = diffDays * rate;
+            let discount = 0;
+
+            if (appliedCoupon) {
+                discount = appliedCoupon.type === 'percent'
+                    ? Math.round(subtotal * (appliedCoupon.value / 100))
+                    : Math.min(appliedCoupon.value, subtotal);
+            }
+
+            const total = Math.max(0, subtotal - discount);
+
+            nightsEl.textContent = `${diffDays} night${diffDays > 1 ? 's' : ''} in ${roomType} (${formatNGN(rate)}/night)`;
+            totalEl.textContent = formatNGN(total);
+
+            if (discount > 0) {
+                strikeEl.textContent = formatNGN(subtotal);
+                strikeEl.classList.remove('hidden');
+                discountEl.textContent = `Coupon ${appliedCoupon.code} saved you ${formatNGN(discount)}!`;
+                discountEl.classList.remove('hidden');
+            } else {
+                strikeEl.classList.add('hidden');
+                discountEl.classList.add('hidden');
+            }
+
+            return { diffDays, subtotal, discount, total, rate };
+        }
+
+        function generateRef() {
+            return 'PV-' + Math.floor(100000 + Math.random() * 900000);
+        }
+
+        function saveGuestRecord(name, phone, roomType) {
+            try {
+                const guests = JSON.parse(localStorage.getItem('palmViewGuests') || '[]');
+                const existingIndex = guests.findIndex(g => g.phone === phone);
+                const record = { name, phone, lastRoom: roomType, updatedAt: new Date().toISOString() };
+                if (existingIndex >= 0) {
+                    guests[existingIndex] = record;
+                } else {
+                    guests.push(record);
+                }
+                localStorage.setItem('palmViewGuests', JSON.stringify(guests));
+            } catch (e) {
+                console.warn('Could not save guest record:', e);
+            }
+        }
+
+        // Handle booking form submission -> Open Payment Method Modal
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorEl = document.getElementById('form-error');
+            errorEl.classList.add('hidden');
+
+            const name = document.getElementById('guest-name').value.trim();
+            const phone = document.getElementById('guest-phone').value.trim();
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            const roomType = document.getElementById('room-type').value;
+
+            const estimate = updateEstimate();
+            if (!estimate) {
+                errorEl.textContent = 'Please select valid check-in and check-out dates (check-out must be after check-in).';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            pendingBooking = {
+                ref: generateRef(),
+                status: currentUserStatus,
+                name,
+                phone,
+                checkIn,
+                checkOut,
+                roomType,
+                couponCode: appliedCoupon ? appliedCoupon.code : null,
+                ...estimate
+            };
+
+            document.getElementById('pay-amount-due').textContent = formatNGN(pendingBooking.total);
+            const payModal = document.getElementById('payment-modal');
+            payModal.classList.remove('hidden');
+            payModal.classList.add('flex');
+        });
+
+        function highlightPaymentOption() {
+            const selected = document.querySelector('input[name="payment-method"]:checked').value;
+            const map = {
+                'Card Payment': document.getElementById('opt-card'),
+                'Bank Transfer': document.getElementById('opt-transfer'),
+                'Pay at Hotel': document.getElementById('opt-hotel')
+            };
+            Object.entries(map).forEach(([label, el]) => {
+                if (label === selected) {
+                    el.className = 'flex items-center gap-3 p-4 rounded-2xl border-2 border-palm-950 bg-palm-950/5 cursor-pointer transition-all';
+                } else {
+                    el.className = 'flex items-center gap-3 p-4 rounded-2xl border border-gray-200 hover:border-palm-900/40 cursor-pointer transition-all';
+                }
+            });
+        }
+
+        function closePaymentModal() {
+            const payModal = document.getElementById('payment-modal');
+            payModal.classList.add('hidden');
+            payModal.classList.remove('flex');
+        }
+
+        // Confirm Payment -> Save Guest & Show Printable Receipt
+        function confirmPayment() {
+            if (!pendingBooking) return;
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+            saveGuestRecord(pendingBooking.name, pendingBooking.phone, pendingBooking.roomType);
+            closePaymentModal();
+
+            // Populate receipt
+            document.getElementById('conf-ref').textContent = pendingBooking.ref;
+            document.getElementById('conf-date').textContent = new Date().toLocaleDateString('en-US', {
+                year: 'numeric', month: 'short', day: 'numeric'
+            });
+            document.getElementById('conf-status').textContent = pendingBooking.status;
+            document.getElementById('conf-name').textContent = pendingBooking.name;
+            document.getElementById('conf-phone').textContent = pendingBooking.phone;
+            document.getElementById('conf-room').textContent = pendingBooking.roomType;
+            document.getElementById('conf-checkin').textContent = pendingBooking.checkIn;
+            document.getElementById('conf-checkout').textContent = pendingBooking.checkOut;
+            document.getElementById('conf-nights').textContent = `${pendingBooking.diffDays} night${pendingBooking.diffDays > 1 ? 's' : ''}`;
+            document.getElementById('conf-payment').textContent = paymentMethod;
+            document.getElementById('conf-subtotal').textContent = formatNGN(pendingBooking.subtotal);
+            document.getElementById('conf-total').textContent = formatNGN(pendingBooking.total);
+
+            const discountRow = document.getElementById('conf-discount-row');
+            if (pendingBooking.discount > 0 && pendingBooking.couponCode) {
+                document.getElementById('conf-coupon-code').textContent = pendingBooking.couponCode;
+                document.getElementById('conf-discount').textContent = '-' + formatNGN(pendingBooking.discount);
+                discountRow.classList.remove('hidden');
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('confirmation-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Room Features modal controls (supports showing a single room OR all rooms)
+        function openFeaturesModal(roomName = null) {
+            const modal = document.getElementById('features-modal');
+            const singleView = document.getElementById('single-room-features');
+            const allView = document.getElementById('all-rooms-features');
+            const label = document.getElementById('features-modal-label');
+            const title = document.getElementById('features-modal-title');
+
+            if (roomName && ROOM_DETAILS[roomName]) {
+                const details = ROOM_DETAILS[roomName];
+                label.textContent = 'Room Details';
+                title.textContent = roomName;
+                document.getElementById('srf-img').src = details.img;
+                document.getElementById('srf-img').alt = roomName;
+                document.getElementById('srf-name').textContent = roomName;
+                document.getElementById('srf-price').textContent = `${formatNGN(ROOM_RATES[roomName])} / night`;
+                document.getElementById('srf-meta').textContent = details.meta;
+                document.getElementById('srf-list').innerHTML = details.features
+                    .map(f => `<li class="flex items-center gap-2"><span class="text-gold-500 font-bold">&#10003;</span> ${f}</li>`)
+                    .join('');
+                document.getElementById('srf-book-btn').onclick = () => {
+                    closeFeaturesModal();
+                    selectRoom(roomName);
+                };
+
+                singleView.classList.remove('hidden');
+                allView.classList.add('hidden');
+            } else {
+                label.textContent = 'Suite Comparison';
+                title.textContent = 'Room Features & Amenities';
+                singleView.classList.add('hidden');
+                allView.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFeaturesModal() {
+            const modal = document.getElementById('features-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
