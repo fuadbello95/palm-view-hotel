@@ -400,40 +400,41 @@
                 </button>
               </div>
               <div class="mt-5 pt-5 border-t border-white/10">
-                <button type="button" id="toggle-payments-btn" onclick="togglePreviousPayments()"
+                <button type="button" id="toggle-payments-btn" onclick="togglePreviousRequests()"
                   class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-cream text-xs font-semibold transition-all border border-white/15">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  Previous Payments
+                  Previous Requests
                 </button>
               </div>
             </div>
 
-            <!-- Previous Payments List/Table -->
+            <!-- Previous Requests List/Table -->
             <div id="previous-payments-panel" class="hidden mb-6 rounded-2xl border border-palm-950/10 bg-cream p-5 overflow-hidden">
-              <h4 class="font-serif text-lg font-bold text-palm-950 mb-3">Previous Payments</h4>
+              <h4 class="font-serif text-lg font-bold text-palm-950 mb-3">Previous Requests</h4>
               <div id="previous-payments-content" class="overflow-x-auto"></div>
             </div>
 
             <!-- 3. Booking Form (Hidden on Welcome Screen) -->
-            <form id="booking-form" class="hidden space-y-5 pv-fade-slide">
+            <form id="booking-form" novalidate class="hidden space-y-5 pv-fade-slide">
               <div id="name-phone-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="guest-name" class="block text-sm font-semibold text-palm-950 mb-1.5">Full Name</label>
                   <input type="text" id="guest-name" required placeholder="e.g. Amina Bello"
+                    oninput="clearFieldError(this)"
                     class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
                 </div>
                 <div>
                   <label for="guest-phone" class="block text-sm font-semibold text-palm-950 mb-1.5">Phone Number</label>
-                  <input type="tel" id="guest-phone" required placeholder="e.g. 08012345678" maxlength="11" inputmode="numeric"
-                    oninput="this.value=this.value.replace(/\D/g,'').slice(0,11)"
+                  <input type="tel" id="guest-phone" required placeholder="e.g. 08031234567" maxlength="16"
+                    oninput="clearFieldError(this)"
                     class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
                 </div>
               </div>
               <div>
                 <label for="room-type" class="block text-sm font-semibold text-palm-950 mb-1.5">Room Type</label>
-                <select id="room-type" required onchange="updateEstimate()"
+                <select id="room-type" required onchange="clearFieldError(this); updateEstimate()"
                   class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm cursor-pointer">
                   <option value="" selected disabled>Select room type</option>
                   <option value="Standard Palm Room">Standard Palm Room — ₦120,000 / night</option>
@@ -445,12 +446,12 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="check-in" class="block text-sm font-semibold text-palm-950 mb-1.5">Check-In Date</label>
-                  <input type="date" id="check-in" required onchange="updateEstimate()"
+                  <input type="date" id="check-in" required onchange="handleCheckInChange()"
                     class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
                 </div>
                 <div>
                   <label for="check-out" class="block text-sm font-semibold text-palm-950 mb-1.5">Check-Out Date</label>
-                  <input type="date" id="check-out" required onchange="updateEstimate()"
+                  <input type="date" id="check-out" required onchange="clearFieldError(this); updateEstimate()"
                     class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-palm-900 focus:ring-2 focus:ring-palm-900/15 outline-none text-sm">
                 </div>
               </div>
@@ -494,9 +495,10 @@
               </div>
 
               <p id="form-error" class="text-sm text-red-600 font-medium hidden"></p>
+              <p id="whatsapp-notice" class="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 font-medium hidden"></p>
               <button type="submit" id="booking-submit-btn"
                 class="w-full py-4 rounded-xl bg-gold-400 text-palm-950 font-bold text-base hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/25 inline-flex items-center justify-center gap-2">
-                <span>Create Account &amp; Book</span>
+                <span>Send Request on WhatsApp</span>
               </button>
             </form>
           </div>
@@ -578,7 +580,6 @@
       <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
         <button type="button" onclick="openPolicyModal('Privacy Policy')" class="hover:text-gold-400 transition-colors">Privacy Policy</button>
         <button type="button" onclick="openPolicyModal('Cancellation &amp; Refund Policy')" class="hover:text-gold-400 transition-colors">Cancellation Policy</button>
-        <button type="button" onclick="openAdminModal()" class="text-cream/40 hover:text-gold-400 transition-colors">Receptionist Desk</button>
       </div>
       <p>&copy; 2026 Palm View Hotel &amp; Suites. All rights reserved.</p>
     </div>
@@ -693,164 +694,6 @@
     </div>
   </div>
 
-  <!-- Payment Method Modal -->
-  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30">
-      <div class="flex items-center justify-between mb-5">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-palm-700">Checkout</span>
-          <h3 class="font-serif text-2xl font-bold text-palm-950">Select Payment Method</h3>
-        </div>
-        <button type="button" onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div class="bg-cream rounded-2xl p-4 mb-5 flex items-center justify-between">
-        <span class="text-sm text-palm-900/70">Amount Due</span>
-        <span id="pay-amount-due" class="font-serif text-2xl font-bold text-palm-950">₦0</span>
-      </div>
-      <div class="space-y-3 mb-2">
-        <button type="button" onclick="openCardModal()"
-          class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-palm-950/15 hover:border-palm-950 hover:bg-palm-950/5 cursor-pointer transition-all text-left">
-          <div>
-            <span class="block text-sm font-semibold text-palm-950">Card Payment</span>
-            <span class="block text-xs text-palm-900/60">Visa, Mastercard, Verve</span>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-palm-900/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-        <button type="button" onclick="openBankModal()"
-          class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-palm-950/15 hover:border-palm-950 hover:bg-palm-950/5 cursor-pointer transition-all text-left">
-          <div>
-            <span class="block text-sm font-semibold text-palm-950">Bank Transfer</span>
-            <span class="block text-xs text-palm-900/60">Instant confirmation to Apex Bank account</span>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-palm-900/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-        <button type="button" onclick="openHotelModal()"
-          class="w-full flex items-center justify-between gap-3 p-4 rounded-2xl border-2 border-palm-950/15 hover:border-palm-950 hover:bg-palm-950/5 cursor-pointer transition-all text-left">
-          <div>
-            <span class="block text-sm font-semibold text-palm-950">Pay at Hotel</span>
-            <span class="block text-xs text-palm-900/60">Settle at check-in desk</span>
-          </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-palm-900/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Card Payment Modal -->
-  <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/85 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30 relative">
-      <button type="button" onclick="closeCardModal()" aria-label="Close card payment"
-        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950 font-bold">&times;</button>
-      <span class="text-[11px] font-bold uppercase tracking-widest text-palm-700">Card Payment</span>
-      <h3 class="font-serif text-2xl font-bold text-palm-950 mb-4">Pay with Card</h3>
-      <div class="bg-cream rounded-2xl p-4 mb-5 flex items-center justify-between">
-        <span class="text-sm text-palm-900/70">Amount to Pay</span>
-        <span id="card-amount-due" class="font-serif text-2xl font-bold text-palm-950">₦0</span>
-      </div>
-      <div class="space-y-3 mb-4">
-        <div class="relative">
-          <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="Card Number" oninput="handleCardNumberInput(this)" class="w-full px-4 py-3 pr-28 rounded-xl border border-gray-300 text-sm outline-none focus:border-palm-900">
-          <span id="card-brand-badge" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-palm-950 text-gold-400"></span>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" oninput="let v=this.value.replace(/\D/g,'').slice(0,4);this.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v" class="px-4 py-3 rounded-xl border border-gray-300 text-sm outline-none focus:border-palm-900">
-          <input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVV" oninput="this.value=this.value.replace(/\D/g,'')" class="px-4 py-3 rounded-xl border border-gray-300 text-sm outline-none focus:border-palm-900">
-        </div>
-        <input id="card-name" type="text" autocomplete="cc-name" placeholder="Cardholder Name" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm outline-none focus:border-palm-900">
-      </div>
-      <p id="card-pay-error" class="text-sm text-red-600 font-medium mb-3 hidden"></p>
-      <button type="button" onclick="confirmCardPayment()" class="w-full py-3.5 rounded-xl bg-gold-400 text-palm-950 font-bold hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/20">
-        Pay Now
-      </button>
-    </div>
-  </div>
-
-  <!-- Bank Transfer Modal -->
-  <div id="bank-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/85 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30 relative">
-      <button type="button" onclick="closeBankModal()" aria-label="Close bank transfer"
-        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950 font-bold">&times;</button>
-      <span class="text-[11px] font-bold uppercase tracking-widest text-palm-700">Bank Transfer</span>
-      <h3 class="font-serif text-2xl font-bold text-palm-950 mb-4">Transfer Details</h3>
-      <div id="bank-loading" class="py-10 text-center">
-        <div class="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-palm-950/15 border-t-gold-400 animate-spin"></div>
-        <p class="text-sm font-semibold text-palm-950">Generating your account number...</p>
-      </div>
-      <div id="bank-details" class="hidden">
-        <div class="rounded-2xl bg-palm-950 text-cream p-5 space-y-3 text-sm mb-4">
-          <div class="flex justify-between"><span class="text-cream/65">Bank Name</span><span class="font-semibold">Apex Bank</span></div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-cream/65">Account Number</span>
-            <div class="flex items-center gap-2">
-              <span id="bank-account-number" class="font-bold tracking-wider text-gold-400 text-base"></span>
-              <button type="button" id="copy-acct-btn" onclick="copyBankAccount()" class="px-2.5 py-1 rounded-lg bg-gold-400/20 text-gold-400 hover:bg-gold-400 hover:text-palm-950 text-[11px] font-bold transition-colors">Copy</button>
-            </div>
-          </div>
-          <div class="flex justify-between"><span class="text-cream/65">Account Name</span><span class="font-semibold">Palm View Hotel</span></div>
-          <div class="flex justify-between"><span class="text-cream/65">Amount to Pay</span><span id="bank-amount-due" class="font-bold text-gold-400"></span></div>
-          <div class="pt-3 border-t border-white/10 text-center">
-            <p class="text-xs text-cream/65 mb-1">Account expires in</p>
-            <p id="bank-countdown" class="font-serif text-3xl font-bold text-gold-400">30:00</p>
-          </div>
-        </div>
-        <button type="button" onclick="confirmBankPayment()" class="w-full py-3.5 rounded-xl bg-gold-400 text-palm-950 font-bold hover:bg-gold-300 transition-all shadow-lg shadow-gold-400/20">
-          I Have Sent the Transfer
-        </button>
-      </div>
-      <div id="bank-expired" class="hidden py-6 text-center">
-        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xl">!</div>
-        <h4 class="font-serif text-xl font-bold text-palm-950 mb-1">Account expired</h4>
-        <p class="text-xs text-palm-900/70 mb-5">Your temporary account number has expired. Generate a new one to continue.</p>
-        <button type="button" onclick="generateBankAccountFlow()" class="w-full py-3.5 rounded-xl bg-palm-950 text-gold-400 font-bold hover:bg-palm-800 transition-all">
-          Try Again
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Pay at Hotel Invoice Modal -->
-  <div id="hotel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/85 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gray-200 relative">
-      <button type="button" onclick="closeHotelModal()" aria-label="Close invoice"
-        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950 font-bold no-print">&times;</button>
-      <div id="hotel-invoice-paper" class="bg-white border border-gray-200 rounded-2xl p-5 shadow-inner mb-4">
-        <div class="text-center border-b border-dashed border-gray-300 pb-4 mb-4">
-          <h3 class="font-serif text-2xl font-bold text-palm-950">Palm View Hotel</h3>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-palm-700 font-semibold mt-0.5">Pay at Hotel Invoice</p>
-          <p class="text-xs text-palm-900/60 mt-1">Invoice #: <span id="inv-ref" class="font-bold text-palm-950"></span></p>
-        </div>
-        <div class="space-y-2 text-sm">
-          <div class="flex justify-between"><span class="text-gray-500">Guest Name</span><span id="inv-name" class="font-semibold text-palm-950"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Hotel ID</span><span id="inv-guest-id" class="font-bold text-palm-900"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Phone</span><span id="inv-phone" class="font-semibold text-palm-950"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Room Type</span><span id="inv-room" class="font-semibold text-palm-950"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Check-in</span><span id="inv-checkin" class="font-semibold text-palm-950"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Check-out</span><span id="inv-checkout" class="font-semibold text-palm-950"></span></div>
-          <div class="flex justify-between"><span class="text-gray-500">Number of Nights</span><span id="inv-nights" class="font-semibold text-palm-950"></span></div>
-          <div class="border-t border-dashed border-gray-300 pt-3 mt-2 flex justify-between text-base">
-            <span class="font-bold text-palm-950">Total to Pay at Hotel</span>
-            <span id="inv-total" class="font-serif font-bold text-palm-900"></span>
-          </div>
-        </div>
-      </div>
-      <button type="button" onclick="printOrDownloadInvoice()" class="w-full py-3 rounded-xl bg-palm-950 text-gold-400 font-bold text-sm hover:bg-palm-800 transition-colors mb-4 no-print">
-        Print / Download Invoice
-      </button>
-      <div id="hotel-status-waiting" class="flex items-center justify-center gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-        <span>Waiting for receptionist to accept your payment...</span>
-      </div>
-      <div id="hotel-status-confirmed" class="hidden flex items-center justify-center gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        <span>Payment received. Booking confirmed.</span>
-      </div>
-    </div>
-  </div>
-
   <!-- My Bookings Modal -->
   <div id="mybookings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-gold-400/30">
@@ -906,8 +749,7 @@
       <h3 class="font-serif text-2xl font-bold text-palm-950 mb-4">Forgot Hotel ID?</h3>
       <div id="forgot-id-form" class="space-y-3">
         <label for="forgot-phone-input" class="block text-xs font-semibold text-palm-950">Enter your registered phone number</label>
-        <input type="tel" id="forgot-phone-input" maxlength="11" inputmode="numeric" placeholder="e.g. 08012345678"
-          oninput="this.value=this.value.replace(/\D/g,'').slice(0,11)"
+        <input type="tel" id="forgot-phone-input" maxlength="16" placeholder="e.g. 08031234567"
           class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm outline-none focus:border-palm-900">
         <button type="button" onclick="findMyId()"
           class="w-full py-3 rounded-xl bg-palm-950 text-gold-400 font-bold text-sm hover:bg-palm-800 transition-colors">
@@ -931,81 +773,6 @@
           </button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Official Receipt Modal -->
-  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/80 backdrop-blur-sm p-4">
-    <div id="receipt-print-area" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gold-400/30">
-      <div class="text-center mb-5">
-        <div class="w-14 h-14 rounded-full bg-palm-950 text-gold-400 flex items-center justify-center mx-auto mb-3 no-print">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-palm-700 block">Official Payment Receipt</span>
-        <h3 class="font-serif text-2xl font-bold text-palm-950">Palm View Hotel &amp; Suites</h3>
-        <p class="text-xs text-palm-900/60 mt-1">Ref: <span id="conf-ref" class="font-bold text-palm-950"></span> &bull; <span id="conf-date"></span></p>
-      </div>
-      <div class="text-left bg-cream rounded-2xl p-5 space-y-2 text-sm mb-6 border border-palm-950/5">
-        <div class="flex justify-between"><span class="text-palm-900/60">Guest Type:</span><span id="conf-status" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Hotel ID:</span><span id="conf-guest-id" class="font-bold text-palm-900"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Name:</span><span id="conf-name" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Phone:</span><span id="conf-phone" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Room:</span><span id="conf-room" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Check-In:</span><span id="conf-checkin" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Check-Out:</span><span id="conf-checkout" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Duration:</span><span id="conf-nights" class="font-semibold text-palm-950"></span></div>
-        <div class="flex justify-between"><span class="text-palm-900/60">Payment Method:</span><span id="conf-payment" class="font-semibold text-palm-950"></span></div>
-        <div class="border-t border-palm-950/10 pt-2 flex justify-between">
-          <span class="text-palm-900/60">Subtotal:</span>
-          <span id="conf-subtotal" class="font-medium text-palm-950"></span>
-        </div>
-        <div id="conf-discount-row" class="hidden flex justify-between text-emerald-700">
-          <span>Discount (<span id="conf-coupon-code"></span>):</span>
-          <span id="conf-discount"></span>
-        </div>
-        <div class="border-t border-palm-950/10 pt-2.5 flex justify-between text-base">
-          <span class="font-bold text-palm-950">Total Paid:</span>
-          <span id="conf-total" class="font-serif font-bold text-palm-900"></span>
-        </div>
-      </div>
-      <div class="flex gap-3 no-print">
-        <button type="button" onclick="downloadReceipt()" class="flex-1 py-3 rounded-xl bg-gold-400 text-palm-950 font-bold hover:bg-gold-300 transition-colors">
-          Download Receipt
-        </button>
-        <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-xl bg-palm-950 text-gold-400 font-semibold hover:bg-palm-800 transition-colors">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Receptionist / Admin Dashboard Modal -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-palm-950/85 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-gold-400/30">
-      <div class="flex items-center justify-between mb-6 pb-4 border-b border-palm-950/10">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-palm-700 block">Staff Portal</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-palm-950">Receptionist Dashboard</h3>
-        </div>
-        <button type="button" onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-palm-950 font-bold">&times;</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div class="p-4 rounded-2xl bg-palm-950 text-cream">
-          <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold block">Total Bookings</span>
-          <span id="admin-total-bookings" class="font-serif text-3xl font-bold">0</span>
-        </div>
-        <div class="p-4 rounded-2xl bg-cream border border-palm-950/10">
-          <span class="text-[11px] uppercase tracking-wider text-palm-700 font-semibold block">Pending Pay at Hotel</span>
-          <span id="admin-pending-count" class="font-serif text-3xl font-bold text-amber-600">0</span>
-        </div>
-        <div class="p-4 rounded-2xl bg-cream border border-palm-950/10">
-          <span class="text-[11px] uppercase tracking-wider text-palm-700 font-semibold block">Total Revenue</span>
-          <span id="admin-total-revenue" class="font-serif text-2xl font-bold text-palm-950">₦0</span>
-        </div>
-      </div>
-      <div id="admin-bookings-list" class="overflow-x-auto"></div>
     </div>
   </div>
 
@@ -1054,7 +821,7 @@
         <p><strong class="text-palm-950">Check-out:</strong> By 11:00 AM</p>
         <p><strong class="text-palm-950">Early check-in:</strong> Subject to room availability, ask reception</p>
         <p><strong class="text-palm-950">Late check-out:</strong> Ask reception, extra charge may apply</p>
-        <p><strong class="text-palm-950">Payment help:</strong> Card, Bank Transfer, and Pay at Hotel are accepted</p>
+        <p><strong class="text-palm-950">How to book:</strong> Send your room request on WhatsApp; our team will confirm availability directly</p>
         <p><strong class="text-palm-950">Cancel / change booking:</strong> Call reception on <a href="tel:+2349126377737" class="font-semibold text-palm-700 underline">09126377737</a></p>
         <p><strong class="text-palm-950">Front desk:</strong> Open 24/7</p>
       </div>
@@ -1114,6 +881,8 @@
 
   <!-- JavaScript Logic -->
   <script>
+    const HOTEL_WHATSAPP_NUMBER = "2349126377737"; // Already found in your Help/Contact modals
+
     const ROOM_RATES = {
       'Standard Palm Room': 120000,
       'Deluxe Garden View': 185000,
@@ -1184,10 +953,90 @@
 
     let currentUserStatus = 'Welcome';
     let appliedCoupon = null;
-    let pendingBooking = null;
     let activeGuestProfile = null;
-    let createAccountTimer = null;
     let searchIdTimer = null;
+
+    // --- Date Helpers (No Past Dates) ---
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToDateString(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      const ry = dt.getFullYear();
+      const rm = String(dt.getMonth() + 1).padStart(2, '0');
+      const rd = String(dt.getDate()).padStart(2, '0');
+      return `${ry}-${rm}-${rd}`;
+    }
+
+    function initDateConstraints() {
+      const checkInEl = document.getElementById('check-in');
+      const checkOutEl = document.getElementById('check-out');
+      const today = getTodayDateString();
+      if (checkInEl) checkInEl.min = today;
+      if (checkOutEl) checkOutEl.min = addDaysToDateString(today, 1);
+    }
+
+    function handleCheckInChange() {
+      const checkInEl = document.getElementById('check-in');
+      const checkOutEl = document.getElementById('check-out');
+      clearFieldError(checkInEl);
+      clearFieldError(checkOutEl);
+      const today = getTodayDateString();
+      checkInEl.min = today;
+
+      if (checkInEl.value) {
+        const nextDay = addDaysToDateString(checkInEl.value, 1);
+        checkOutEl.min = nextDay;
+        if (checkOutEl.value && checkOutEl.value <= checkInEl.value) {
+          checkOutEl.value = nextDay;
+        }
+      } else {
+        checkOutEl.min = addDaysToDateString(today, 1);
+      }
+      updateEstimate();
+    }
+
+    // --- Field Validation Helpers ---
+    function setFieldError(el) {
+      if (!el) return;
+      el.classList.remove('border-gray-300');
+      el.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+    }
+
+    function clearFieldError(el) {
+      if (!el) return;
+      el.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+      el.classList.add('border-gray-300');
+    }
+
+    function clearAllFieldErrors() {
+      ['guest-name', 'guest-phone', 'room-type', 'check-in', 'check-out'].forEach(id => {
+        clearFieldError(document.getElementById(id));
+      });
+    }
+
+    function isValidFullName(raw) {
+      const name = raw.trim();
+      if (name.length < 3) return false;
+      const words = name.split(/\s+/).filter(Boolean);
+      if (words.length < 2) return false;
+      return words.every(w => /^[A-Za-z]+(?:['-][A-Za-z]+)*$/.test(w));
+    }
+
+    function normalizeNigerianPhone(raw) {
+      return raw.replace(/[\s-]/g, '');
+    }
+
+    function isValidNigerianPhone(raw) {
+      const cleaned = normalizeNigerianPhone(raw);
+      return /^(?:0\d{10}|\+234\d{10}|234\d{10})$/.test(cleaned);
+    }
 
     function generateGuestId(name, phone) {
       const letters = (name || 'GUEST').replace(/[^a-zA-Z]/g, '').toUpperCase() || 'PVG';
@@ -1234,6 +1083,7 @@
       if (isHidden) {
         panel.classList.remove('hidden');
         chevron.classList.add('rotate-180');
+        initDateConstraints();
         if (!activeGuestProfile) {
           showWelcomeScreen();
         }
@@ -1249,6 +1099,7 @@
       const chevron = document.getElementById('hero-chevron');
       panel.classList.remove('hidden');
       chevron.classList.add('rotate-180');
+      initDateConstraints();
       if (!activeGuestProfile) {
         showWelcomeScreen();
       }
@@ -1258,7 +1109,6 @@
     }
 
     function showWelcomeScreen() {
-      if (createAccountTimer) { clearTimeout(createAccountTimer); createAccountTimer = null; }
       if (searchIdTimer) { clearTimeout(searchIdTimer); searchIdTimer = null; }
       currentUserStatus = 'Welcome';
       clearNewUserForm();
@@ -1278,15 +1128,15 @@
       document.getElementById('booking-form').classList.add('hidden');
       document.getElementById('profile-settings-btn').classList.add('hidden');
       document.getElementById('form-error').classList.add('hidden');
+      document.getElementById('whatsapp-notice').classList.add('hidden');
+      clearAllFieldErrors();
     }
 
     function resetSubmitButton() {
       const btn = document.getElementById('booking-submit-btn');
       btn.disabled = false;
       btn.classList.remove('opacity-75', 'cursor-not-allowed');
-      btn.innerHTML = currentUserStatus === 'New User'
-        ? '<span>Create Account &amp; Book</span>'
-        : '<span>Book Room</span>';
+      btn.innerHTML = '<span>Send Request on WhatsApp</span>';
     }
 
     function resetSearchButton() {
@@ -1318,6 +1168,8 @@
       backRow.classList.remove('hidden');
       document.getElementById('new-user-success-banner').classList.add('hidden');
       document.getElementById('form-error').classList.add('hidden');
+      document.getElementById('whatsapp-notice').classList.add('hidden');
+      clearAllFieldErrors();
 
       if (status === 'New User') {
         lookupBox.classList.add('hidden');
@@ -1337,6 +1189,7 @@
         couponInput.placeholder = 'Enter code (e.g. VIP50)';
         couponHints.classList.remove('hidden');
         activeGuestProfile = null;
+        initDateConstraints();
         resetSubmitButton();
       } else {
         clearNewUserForm();
@@ -1369,32 +1222,28 @@
       if (room) room.value = '';
       if (cin) cin.value = '';
       if (cout) cout.value = '';
+      initDateConstraints();
       removeCoupon();
       updateEstimate();
     }
 
-    // Reset all booking, lookup, coupon, and card inputs to default
     function resetAllBookingEntries() {
       const ids = [
         'guest-name', 'guest-phone', 'room-type', 'check-in', 'check-out',
-        'coupon-input', 'lookup-phone', 'card-number', 'card-expiry', 'card-cvv', 'card-name'
+        'coupon-input', 'lookup-phone'
       ];
       ids.forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
 
-      const badge = document.getElementById('card-brand-badge');
-      if (badge) {
-        badge.classList.add('hidden');
-        badge.textContent = '';
-      }
-
-      ['coupon-message', 'remove-coupon-btn', 'form-error', 'card-pay-error', 'lookup-message', 'new-user-success-banner', 'previous-payments-panel'].forEach(id => {
+      ['coupon-message', 'remove-coupon-btn', 'form-error', 'whatsapp-notice', 'lookup-message', 'new-user-success-banner', 'previous-payments-panel'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
 
+      clearAllFieldErrors();
+      initDateConstraints();
       removeCoupon();
       updateEstimate();
     }
@@ -1408,21 +1257,6 @@
       document.getElementById('profile-settings-btn').classList.add('hidden');
       document.getElementById('existing-lookup-box').classList.remove('hidden');
       showWelcomeScreen();
-      switchUserTab('Existing User');
-    }
-
-    function backToBookingWelcome() {
-      resetAllBookingEntries();
-      showWelcomeScreen();
-    }
-
-    function switchToNewUserFlow() {
-      resetAllBookingEntries();
-      switchUserTab('New User');
-    }
-
-    function switchToExistingUserFlow() {
-      resetAllBookingEntries();
       switchUserTab('Existing User');
     }
 
@@ -1448,7 +1282,7 @@
       m.classList.remove('flex');
     }
     function findMyId() {
-      const phone = document.getElementById('forgot-phone-input').value.trim();
+      const phone = normalizeNigerianPhone(document.getElementById('forgot-phone-input').value.trim());
       const resBox = document.getElementById('forgot-id-result');
       const msg = document.getElementById('forgot-id-msg');
       const actions = document.getElementById('forgot-id-actions');
@@ -1466,10 +1300,10 @@
       if (forgotIdTimer) clearTimeout(forgotIdTimer);
       forgotIdTimer = setTimeout(() => {
         const guests = getLocalGuests();
-        let found = guests.find(g => g.phone === phone);
+        let found = guests.find(g => normalizeNigerianPhone(g.phone || '') === phone);
         if (!found) {
           const bookings = JSON.parse(localStorage.getItem('palmViewBookings') || '[]');
-          const match = bookings.find(b => b.phone === phone);
+          const match = bookings.find(b => normalizeNigerianPhone(b.phone || '') === phone);
           if (match) found = { guestId: match.guestId || generateGuestId(match.name, match.phone), name: match.name, phone: match.phone };
         }
         document.getElementById('forgot-id-loading').classList.add('hidden');
@@ -1540,6 +1374,7 @@
       document.getElementById('coupon-hints').classList.add('hidden');
       document.getElementById('profile-btn-id').textContent = found.guestId;
       document.getElementById('profile-settings-btn').classList.remove('hidden');
+      initDateConstraints();
       resetSubmitButton();
       updateEstimate();
     }
@@ -1618,68 +1453,66 @@
       const newPhone = document.getElementById('profile-edit-phone').value.trim();
       const msg = document.getElementById('profile-save-msg');
       msg.classList.remove('hidden');
-      if (!newName || !newPhone) {
-        msg.textContent = 'Name and phone number cannot be empty.';
+      if (!isValidFullName(newName)) {
+        msg.textContent = 'Please enter your full name.';
         msg.className = 'text-xs text-red-600';
         return;
       }
+      if (!isValidNigerianPhone(newPhone)) {
+        msg.textContent = 'Please enter a valid phone number.';
+        msg.className = 'text-xs text-red-600';
+        return;
+      }
+      const cleanPhone = normalizeNigerianPhone(newPhone);
       activeGuestProfile.name = newName;
-      activeGuestProfile.phone = newPhone;
+      activeGuestProfile.phone = cleanPhone;
       const guests = getLocalGuests();
       const idx = guests.findIndex(g => g.guestId === activeGuestProfile.guestId);
       if (idx >= 0) guests[idx] = { ...activeGuestProfile };
       else guests.push({ ...activeGuestProfile });
       saveLocalGuests(guests);
       document.getElementById('guest-name').value = newName;
-      document.getElementById('guest-phone').value = newPhone;
+      document.getElementById('guest-phone').value = cleanPhone;
       document.getElementById('card-guest-name').textContent = newName;
-      document.getElementById('card-guest-phone').textContent = newPhone;
+      document.getElementById('card-guest-phone').textContent = cleanPhone;
       msg.textContent = 'Personal details updated.';
       msg.className = 'text-xs text-emerald-700 font-semibold';
       setTimeout(closeProfileModal, 700);
     }
 
-    function getGuestPayments() {
+    function getGuestRequests() {
       if (!activeGuestProfile) return [];
       const all = JSON.parse(localStorage.getItem('palmViewBookings') || '[]');
       const matches = all.filter(b =>
         (b.guestId && b.guestId.toUpperCase() === activeGuestProfile.guestId.toUpperCase()) ||
-        b.phone === activeGuestProfile.phone
+        normalizeNigerianPhone(b.phone || '') === normalizeNigerianPhone(activeGuestProfile.phone || '')
       );
       return matches.sort((a, b) => new Date(b.createdAt || b.checkIn) - new Date(a.createdAt || a.checkIn));
     }
 
-    function togglePreviousPayments() {
+    function togglePreviousRequests() {
       const panel = document.getElementById('previous-payments-panel');
       const container = document.getElementById('previous-payments-content');
       if (!panel.classList.contains('hidden')) {
         panel.classList.add('hidden');
         return;
       }
-      const payments = getGuestPayments();
-      if (!payments.length) {
-        container.innerHTML = '<p class="text-sm text-palm-900/70 py-3">No previous payments found.</p>';
+      const requests = getGuestRequests();
+      if (!requests.length) {
+        container.innerHTML = '<p class="text-sm text-palm-900/70 py-3">No previous requests found.</p>';
       } else {
-        const rowsHtml = payments.map((p, i) => {
-          const payDate = p.createdAt
+        const rowsHtml = requests.map(p => {
+          const reqDate = p.createdAt
             ? new Date(p.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
             : (p.checkIn || '-');
           const nights = p.diffDays ? `${p.diffDays} night${p.diffDays > 1 ? 's' : ''}` : '-';
           return `<tr class="border-b border-palm-950/10 last:border-0">
-            <td class="py-3 pr-3 whitespace-nowrap text-xs">${payDate}</td>
+            <td class="py-3 pr-3 whitespace-nowrap text-xs">${reqDate}</td>
             <td class="py-3 pr-3 whitespace-nowrap text-xs font-semibold text-palm-950">${p.roomType || '-'}</td>
             <td class="py-3 pr-3 whitespace-nowrap text-xs">${nights}</td>
             <td class="py-3 pr-3 whitespace-nowrap text-xs font-bold text-palm-900">${formatNGN(p.total || 0)}</td>
-            <td class="py-3 pr-3 whitespace-nowrap text-xs">${p.paymentMethod || 'Paid'}</td>
-            <td class="py-3 pr-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold">Paid</span></td>
-            <td class="py-3 text-right">
-              <button type="button" onclick="downloadPaymentReceiptPDF(${i})" title="Download Receipt PDF"
-                class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-palm-950 text-gold-400 hover:bg-palm-800 transition-colors">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-              </button>
-            </td>
+            <td class="py-3 pr-3 whitespace-nowrap text-xs">${p.ref || '-'}</td>
+            <td class="py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">Sent via WhatsApp</span></td>
           </tr>`;
         }).join('');
         container.innerHTML = `<table class="w-full text-left border-collapse">
@@ -1688,10 +1521,9 @@
               <th class="pb-2.5 pr-3">Date</th>
               <th class="pb-2.5 pr-3">Room Type</th>
               <th class="pb-2.5 pr-3">Nights</th>
-              <th class="pb-2.5 pr-3">Amount Paid</th>
-              <th class="pb-2.5 pr-3">Method</th>
-              <th class="pb-2.5 pr-3">Status</th>
-              <th class="pb-2.5 text-right">Receipt</th>
+              <th class="pb-2.5 pr-3">Est. Total</th>
+              <th class="pb-2.5 pr-3">Reference</th>
+              <th class="pb-2.5">Status</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1700,69 +1532,10 @@
       panel.classList.remove('hidden');
     }
 
-    function showExistingNotice(msg) {
-      const el = document.getElementById('form-error');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
-
-    function generateReceiptPDF(payment) {
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        showExistingNotice('PDF library is still loading. Please try again in a moment.');
-        return;
-      }
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      doc.setFillColor(8, 24, 46);
-      doc.rect(0, 0, 210, 42, 'F');
-      doc.setTextColor(212, 175, 55);
-      doc.setFontSize(22);
-      doc.text('Palm View Hotel & Suites', 20, 22);
-      doc.setTextColor(244, 247, 251);
-      doc.setFontSize(11);
-      doc.text('Official Payment Receipt', 20, 32);
-
-      doc.setTextColor(8, 24, 46);
-      doc.setFontSize(12);
-      const payDate = payment.createdAt
-        ? new Date(payment.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-        : (payment.checkIn || new Date().toLocaleDateString('en-GB'));
-      const lines = [
-        ['Receipt Number', payment.ref || 'N/A'],
-        ['Date of Payment', payDate],
-        ['Guest Name', payment.name || (activeGuestProfile && activeGuestProfile.name) || 'N/A'],
-        ['Hotel ID', payment.guestId || (activeGuestProfile && activeGuestProfile.guestId) || 'N/A'],
-        ['Phone Number', payment.phone || (activeGuestProfile && activeGuestProfile.phone) || 'N/A'],
-        ['Room Type', payment.roomType || 'N/A'],
-        ['Check-In', payment.checkIn || 'N/A'],
-        ['Check-Out', payment.checkOut || 'N/A'],
-        ['Payment Method', payment.paymentMethod || 'Paid'],
-        ['Amount Paid', 'NGN ' + Number(payment.total || 0).toLocaleString('en-NG')]
-      ];
-      let y = 62;
-      lines.forEach(([label, value]) => {
-        doc.setFont(undefined, 'bold');
-        doc.text(label + ':', 20, y);
-        doc.setFont(undefined, 'normal');
-        doc.text(String(value), 80, y);
-        y += 11;
-      });
-      doc.setDrawColor(212, 175, 55);
-      doc.line(20, y + 6, 190, y + 6);
-      doc.setFontSize(10);
-      doc.setTextColor(100, 100, 100);
-      doc.text('Thank you for choosing Palm View Hotel & Suites.', 20, y + 16);
-      doc.save(`PalmView-Receipt-${payment.ref || 'PV'}.pdf`);
-    }
-
-    function downloadPaymentReceiptPDF(index) {
-      const payments = getGuestPayments();
-      if (payments[index]) generateReceiptPDF(payments[index]);
-    }
-
     function selectRoom(roomName) {
       openBookingPanel(true);
       document.getElementById('room-type').value = roomName;
+      clearFieldError(document.getElementById('room-type'));
       updateEstimate();
     }
 
@@ -1863,340 +1636,137 @@
 
     document.getElementById('booking-form').addEventListener('submit', function(e) {
       e.preventDefault();
+      clearAllFieldErrors();
       const errorEl = document.getElementById('form-error');
+      const noticeEl = document.getElementById('whatsapp-notice');
       errorEl.classList.add('hidden');
-      const name = document.getElementById('guest-name').value.trim();
-      const phone = document.getElementById('guest-phone').value.trim();
-      const checkIn = document.getElementById('check-in').value;
-      const checkOut = document.getElementById('check-out').value;
-      const roomType = document.getElementById('room-type').value;
+      noticeEl.classList.add('hidden');
 
-      if (!roomType) {
+      const nameEl = document.getElementById('guest-name');
+      const phoneEl = document.getElementById('guest-phone');
+      const roomEl = document.getElementById('room-type');
+      const checkInEl = document.getElementById('check-in');
+      const checkOutEl = document.getElementById('check-out');
+
+      const name = nameEl.value.trim();
+      const phoneRaw = phoneEl.value.trim();
+      const phoneClean = normalizeNigerianPhone(phoneRaw);
+      const roomType = roomEl.value;
+      const checkIn = checkInEl.value;
+      const checkOut = checkOutEl.value;
+      const today = getTodayDateString();
+
+      if (!isValidFullName(name)) {
+        errorEl.textContent = 'Please enter your full name.';
+        errorEl.classList.remove('hidden');
+        setFieldError(nameEl);
+        if (currentUserStatus === 'New User') nameEl.focus();
+        return;
+      }
+
+      if (!isValidNigerianPhone(phoneRaw)) {
+        errorEl.textContent = 'Please enter a valid phone number.';
+        errorEl.classList.remove('hidden');
+        setFieldError(phoneEl);
+        if (currentUserStatus === 'New User') phoneEl.focus();
+        return;
+      }
+
+      if (!roomType || !ROOM_RATES[roomType]) {
         errorEl.textContent = 'Please select a room type.';
         errorEl.classList.remove('hidden');
+        setFieldError(roomEl);
+        roomEl.focus();
         return;
       }
+
+      if (!checkIn) {
+        errorEl.textContent = 'Please select a check-in date.';
+        errorEl.classList.remove('hidden');
+        setFieldError(checkInEl);
+        checkInEl.focus();
+        return;
+      }
+
+      if (checkIn < today) {
+        errorEl.textContent = 'Check-in cannot be in the past';
+        errorEl.classList.remove('hidden');
+        setFieldError(checkInEl);
+        checkInEl.focus();
+        return;
+      }
+
+      if (!checkOut) {
+        errorEl.textContent = 'Please select a check-out date.';
+        errorEl.classList.remove('hidden');
+        setFieldError(checkOutEl);
+        checkOutEl.focus();
+        return;
+      }
+
+      if (checkOut <= checkIn) {
+        errorEl.textContent = 'Check-out must be after check-in';
+        errorEl.classList.remove('hidden');
+        setFieldError(checkOutEl);
+        checkOutEl.focus();
+        return;
+      }
+
       const estimate = updateEstimate();
       if (!estimate) {
-        errorEl.textContent = 'Please select valid check-in and check-out dates (check-out must be after check-in).';
+        errorEl.textContent = 'Check-out must be after check-in';
         errorEl.classList.remove('hidden');
+        setFieldError(checkOutEl);
         return;
       }
 
-      if (currentUserStatus === 'New User') {
-        const guests = getLocalGuests();
-        const existing = guests.find(g => g.phone === phone);
-        if (existing) {
-          errorEl.textContent = 'An account with this phone number already exists. Please use Existing User.';
-          errorEl.classList.remove('hidden');
-          return;
-        }
-        const submitBtn = document.getElementById('booking-submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-        submitBtn.innerHTML = '<span class="w-4 h-4 rounded-full border-2 border-palm-950/30 border-t-palm-950 animate-spin inline-block"></span><span>Creating your account...</span>';
-
-        const newGuestId = generateGuestId(name, phone);
-        const newGuest = { guestId: newGuestId, name, phone };
-
-        if (createAccountTimer) clearTimeout(createAccountTimer);
-        createAccountTimer = setTimeout(() => {
-          guests.push(newGuest);
-          saveLocalGuests(guests);
-
-          pendingBooking = {
-            ref: generateRef(),
-            guestId: newGuestId,
-            status: 'New User',
-            name,
-            phone,
-            checkIn,
-            checkOut,
-            roomType,
-            couponCode: appliedCoupon ? appliedCoupon.code : null,
-            ...estimate
-          };
-
-          activateExistingProfile(newGuest);
-          const banner = document.getElementById('new-user-success-banner');
-          document.getElementById('new-user-success-text').textContent = `Welcome to Palm View! Your Hotel ID is: ${newGuestId}. Keep it safe for next time.`;
-          banner.classList.remove('hidden');
-
-          document.getElementById('pay-amount-due').textContent = formatNGN(pendingBooking.total);
-          const payModal = document.getElementById('payment-modal');
-          payModal.classList.remove('hidden');
-          payModal.classList.add('flex');
-        }, 3000);
-        return;
-      }
-
+      const ref = generateRef();
       const guestId = (activeGuestProfile && activeGuestProfile.guestId)
         ? activeGuestProfile.guestId
-        : generateGuestId(name, phone);
-      pendingBooking = {
-        ref: generateRef(),
+        : generateGuestId(name, phoneClean);
+
+      const requestRecord = {
+        ref,
         guestId,
         status: currentUserStatus,
         name,
-        phone,
+        phone: phoneClean,
         checkIn,
         checkOut,
         roomType,
         couponCode: appliedCoupon ? appliedCoupon.code : null,
-        ...estimate
+        ...estimate,
+        createdAt: new Date().toISOString()
       };
-      document.getElementById('pay-amount-due').textContent = formatNGN(pendingBooking.total);
-      const payModal = document.getElementById('payment-modal');
-      payModal.classList.remove('hidden');
-      payModal.classList.add('flex');
-    });
 
-    function detectCardBrand(digits) {
-      if (!digits) return null;
-      if (/^(5060|5061|6500)/.test(digits)) return 'Verve';
-      if (/^4/.test(digits)) return 'Visa';
-      if (/^(34|37)/.test(digits)) return 'Amex';
-      if (/^(5[1-5])/.test(digits)) return 'Mastercard';
-      const prefix4 = parseInt(digits.slice(0, 4), 10);
-      if (digits.length >= 4 && prefix4 >= 2221 && prefix4 <= 2720) return 'Mastercard';
-      return 'Unknown card';
-    }
-
-    function handleCardNumberInput(input) {
-      const digits = input.value.replace(/\D/g, '').slice(0, 19);
-      input.value = digits.replace(/(.{4})/g, '$1 ').trim();
-      const badge = document.getElementById('card-brand-badge');
-      if (!digits) {
-        badge.classList.add('hidden');
-        badge.textContent = '';
-        return;
-      }
-      const brand = detectCardBrand(digits);
-      badge.textContent = brand;
-      badge.classList.remove('hidden');
-      if (brand === 'Unknown card') {
-        badge.className = 'absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-100 text-red-700';
-      } else {
-        badge.className = 'absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2.5 py-1 rounded-full bg-palm-950 text-gold-400';
-      }
-    }
-
-    function closePaymentModal() {
-      const payModal = document.getElementById('payment-modal');
-      payModal.classList.add('hidden');
-      payModal.classList.remove('flex');
-    }
-
-    function finalizeBookingRecord(paymentMethod) {
-      pendingBooking.paymentMethod = paymentMethod;
       const all = JSON.parse(localStorage.getItem('palmViewBookings') || '[]');
-      all.push({ ...pendingBooking, createdAt: new Date().toISOString() });
+      all.push(requestRecord);
       localStorage.setItem('palmViewBookings', JSON.stringify(all));
+
       const guests = getLocalGuests();
-      if (!guests.find(g => g.phone === pendingBooking.phone)) {
-        guests.push({ guestId: pendingBooking.guestId, name: pendingBooking.name, phone: pendingBooking.phone });
+      if (!guests.find(g => normalizeNigerianPhone(g.phone || '') === phoneClean)) {
+        guests.push({ guestId, name, phone: phoneClean });
         saveLocalGuests(guests);
       }
 
-      if (currentUserStatus === 'New User') {
-        const newGuest = { guestId: pendingBooking.guestId, name: pendingBooking.name, phone: pendingBooking.phone };
-        activateExistingProfile(newGuest);
-        const banner = document.getElementById('new-user-success-banner');
-        document.getElementById('new-user-success-text').textContent = `Welcome to Palm View! Your Hotel ID is: ${newGuest.guestId}. Keep it safe for next time.`;
-        banner.classList.remove('hidden');
-      }
+      const message =
+        `Hello Palm View Hotel & Suites, I would like to request a room.\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phoneClean}\n` +
+        `Room: ${roomType}\n` +
+        `Check-in: ${checkIn}\n` +
+        `Check-out: ${checkOut}\n` +
+        `Nights: ${estimate.diffDays}\n` +
+        `Estimated total: ${formatNGN(estimate.total)}\n` +
+        `Reference: ${ref}\n` +
+        `Please confirm if this room is available.`;
 
-      // Reset booking fields & stale panels while keeping any newly created profile card/banner intact
-      ['room-type', 'check-in', 'check-out', 'coupon-input', 'card-number', 'card-expiry', 'card-cvv', 'card-name'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-      ['coupon-message', 'remove-coupon-btn', 'form-error', 'card-pay-error', 'previous-payments-panel'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
-      });
-      removeCoupon();
-      updateEstimate();
-    }
+      const whatsappUrl = `https://wa.me/${HOTEL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener');
 
-    function showOfficialReceipt(paymentMethod) {
-      document.getElementById('conf-ref').textContent = pendingBooking.ref;
-      document.getElementById('conf-date').textContent = new Date().toLocaleDateString('en-US', {
-        year: 'numeric', month: 'short', day: 'numeric'
-      });
-      document.getElementById('conf-status').textContent = pendingBooking.status;
-      document.getElementById('conf-guest-id').textContent = pendingBooking.guestId;
-      document.getElementById('conf-name').textContent = pendingBooking.name;
-      document.getElementById('conf-phone').textContent = pendingBooking.phone;
-      document.getElementById('conf-room').textContent = pendingBooking.roomType;
-      document.getElementById('conf-checkin').textContent = pendingBooking.checkIn;
-      document.getElementById('conf-checkout').textContent = pendingBooking.checkOut;
-      document.getElementById('conf-nights').textContent = `${pendingBooking.diffDays} night${pendingBooking.diffDays > 1 ? 's' : ''}`;
-      document.getElementById('conf-payment').textContent = paymentMethod;
-      document.getElementById('conf-subtotal').textContent = formatNGN(pendingBooking.subtotal);
-      document.getElementById('conf-total').textContent = formatNGN(pendingBooking.total);
-      const discountRow = document.getElementById('conf-discount-row');
-      if (pendingBooking.discount > 0 && pendingBooking.couponCode) {
-        document.getElementById('conf-coupon-code').textContent = pendingBooking.couponCode;
-        document.getElementById('conf-discount').textContent = '-' + formatNGN(pendingBooking.discount);
-        discountRow.classList.remove('hidden');
-      } else {
-        discountRow.classList.add('hidden');
-      }
-      const modal = document.getElementById('confirmation-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    // 1. Card Payment
-    function openCardModal() {
-      if (!pendingBooking) return;
-      closePaymentModal();
-      document.getElementById('card-amount-due').textContent = formatNGN(pendingBooking.total);
-      document.getElementById('card-pay-error').classList.add('hidden');
-      const m = document.getElementById('card-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeCardModal() {
-      const m = document.getElementById('card-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function confirmCardPayment() {
-      const perr = document.getElementById('card-pay-error');
-      perr.classList.add('hidden');
-      const fail = m => { perr.textContent = m; perr.classList.remove('hidden'); };
-      const num = document.getElementById('card-number').value.replace(/\s/g, '');
-      const exp = document.getElementById('card-expiry').value;
-      const cvv = document.getElementById('card-cvv').value;
-      if (num.length < 13) return fail('Enter a valid card number.');
-      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)) return fail('Enter expiry as MM/YY.');
-      if (cvv.length < 3) return fail('Enter the card CVV.');
-      if (!document.getElementById('card-name').value.trim()) return fail('Enter the cardholder name.');
-      finalizeBookingRecord('Card Payment');
-      closeCardModal();
-      showOfficialReceipt('Card Payment');
-    }
-
-    // 2. Bank Transfer
-    let bankTimer = null, bankSeconds = 0, lastAccountNumber = '', bankGenTimeout = null;
-    function openBankModal() {
-      if (!pendingBooking) return;
-      closePaymentModal();
-      const m = document.getElementById('bank-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      generateBankAccountFlow();
-    }
-    function closeBankModal() {
-      if (bankTimer) clearInterval(bankTimer);
-      if (bankGenTimeout) clearTimeout(bankGenTimeout);
-      bankTimer = null;
-      bankGenTimeout = null;
-      const m = document.getElementById('bank-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function generateBankAccountFlow() {
-      if (bankTimer) clearInterval(bankTimer);
-      if (bankGenTimeout) clearTimeout(bankGenTimeout);
-      document.getElementById('bank-loading').classList.remove('hidden');
-      document.getElementById('bank-details').classList.add('hidden');
-      document.getElementById('bank-expired').classList.add('hidden');
-      bankGenTimeout = setTimeout(() => {
-        let acct = '';
-        do {
-          acct = String(Math.floor(1000000000 + Math.random() * 9000000000));
-        } while (acct === lastAccountNumber);
-        lastAccountNumber = acct;
-        document.getElementById('bank-account-number').textContent = acct;
-        document.getElementById('bank-amount-due').textContent = formatNGN(pendingBooking.total);
-        document.getElementById('copy-acct-btn').textContent = 'Copy';
-        document.getElementById('bank-loading').classList.add('hidden');
-        document.getElementById('bank-details').classList.remove('hidden');
-        bankSeconds = 30 * 60;
-        const el = document.getElementById('bank-countdown');
-        const tick = () => {
-          const m = String(Math.floor(bankSeconds / 60)).padStart(2, '0');
-          const s = String(bankSeconds % 60).padStart(2, '0');
-          el.textContent = `${m}:${s}`;
-          if (bankSeconds <= 0) {
-            clearInterval(bankTimer);
-            bankTimer = null;
-            document.getElementById('bank-details').classList.add('hidden');
-            document.getElementById('bank-expired').classList.remove('hidden');
-            return;
-          }
-          bankSeconds--;
-        };
-        tick();
-        bankTimer = setInterval(tick, 1000);
-      }, 5000);
-    }
-    function copyBankAccount() {
-      const num = document.getElementById('bank-account-number').textContent;
-      const ta = document.createElement('textarea');
-      ta.value = num;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      const btn = document.getElementById('copy-acct-btn');
-      btn.textContent = 'Copied!';
-      setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-    }
-    function confirmBankPayment() {
-      if (!pendingBooking || bankSeconds <= 0) return;
-      pendingBooking.accountNumber = lastAccountNumber;
-      finalizeBookingRecord('Bank Transfer');
-      closeBankModal();
-      showOfficialReceipt('Bank Transfer');
-    }
-
-    // 3. Pay at Hotel
-    let hotelDemoTimer = null;
-    function openHotelModal() {
-      if (!pendingBooking) return;
-      closePaymentModal();
-      document.getElementById('inv-ref').textContent = pendingBooking.ref;
-      document.getElementById('inv-name').textContent = pendingBooking.name;
-      document.getElementById('inv-guest-id').textContent = pendingBooking.guestId;
-      document.getElementById('inv-phone').textContent = pendingBooking.phone;
-      document.getElementById('inv-room').textContent = pendingBooking.roomType;
-      document.getElementById('inv-checkin').textContent = pendingBooking.checkIn;
-      document.getElementById('inv-checkout').textContent = pendingBooking.checkOut;
-      document.getElementById('inv-nights').textContent = `${pendingBooking.diffDays} night${pendingBooking.diffDays > 1 ? 's' : ''}`;
-      document.getElementById('inv-total').textContent = formatNGN(pendingBooking.total);
-      document.getElementById('hotel-status-waiting').classList.remove('hidden');
-      document.getElementById('hotel-status-confirmed').classList.add('hidden');
-      const m = document.getElementById('hotel-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      finalizeBookingRecord('Pay at Hotel');
-      if (hotelDemoTimer) clearTimeout(hotelDemoTimer);
-      hotelDemoTimer = setTimeout(() => {
-        document.getElementById('hotel-status-waiting').classList.add('hidden');
-        document.getElementById('hotel-status-confirmed').classList.remove('hidden');
-      }, 15000);
-    }
-    function closeHotelModal() {
-      if (hotelDemoTimer) clearTimeout(hotelDemoTimer);
-      hotelDemoTimer = null;
-      const m = document.getElementById('hotel-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function printOrDownloadInvoice() {
-      if (!pendingBooking) return;
-      const area = document.getElementById('hotel-invoice-paper').cloneNode(true);
-      const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Invoice ' + pendingBooking.ref + '</title><script src="https://cdn.tailwindcss.com"><\/script></head><body style="padding:24px;font-family:sans-serif">' + area.outerHTML + '</body></html>';
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-      a.download = `PalmView-Invoice-${pendingBooking.ref}.html`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
+      noticeEl.textContent = `Request ${ref} opened in WhatsApp. Your room is not confirmed until our team replies on WhatsApp.`;
+      noticeEl.classList.remove('hidden');
+    });
 
     // My Bookings Modal
     function openMyBookings() {
@@ -2210,14 +1780,14 @@
       m.classList.remove('flex');
     }
     function loadMyBookings() {
-      const phone = document.getElementById('mb-phone').value.trim();
+      const phone = normalizeNigerianPhone(document.getElementById('mb-phone').value.trim());
       const list = document.getElementById('mb-list');
       if (!phone) { list.innerHTML = '<p class="text-sm text-red-600">Enter your phone number.</p>'; return; }
-      const rows = JSON.parse(localStorage.getItem('palmViewBookings') || '[]').filter(b => b.phone === phone);
-      if (!rows.length) { list.innerHTML = '<p class="text-sm text-palm-900/70">No bookings found for this number.</p>'; return; }
+      const rows = JSON.parse(localStorage.getItem('palmViewBookings') || '[]').filter(b => normalizeNigerianPhone(b.phone || '') === phone);
+      if (!rows.length) { list.innerHTML = '<p class="text-sm text-palm-900/70">No requests found for this number.</p>'; return; }
       list.innerHTML = rows.map(b => `<div class="p-4 rounded-2xl bg-cream border border-palm-950/10 text-sm">
         <div class="flex justify-between font-semibold"><span>${b.roomType}</span><span>${formatNGN(b.total)}</span></div>
-        <p class="text-xs text-palm-900/70 mt-1">${b.checkIn} &rarr; ${b.checkOut} &bull; ${b.paymentMethod} &bull; Ref ${b.ref}</p>
+        <p class="text-xs text-palm-900/70 mt-1">${b.checkIn} &rarr; ${b.checkOut} &bull; Ref ${b.ref} &bull; Requested on WhatsApp</p>
       </div>`).join('');
     }
 
@@ -2261,83 +1831,11 @@
       modal.classList.add('flex');
     }
 
-    function closeModal() {
-      const modal = document.getElementById('confirmation-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function downloadReceipt() {
-      if (!pendingBooking) return;
-      generateReceiptPDF(pendingBooking);
-    }
-
-    // Admin Dashboard Modal
-    function openAdminModal() {
-      renderAdminDashboard();
-      const m = document.getElementById('admin-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeAdminModal() {
-      const m = document.getElementById('admin-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function renderAdminDashboard() {
-      const all = JSON.parse(localStorage.getItem('palmViewBookings') || '[]');
-      const sorted = [...all].sort((a, b) => new Date(b.createdAt || b.checkIn) - new Date(a.createdAt || a.checkIn));
-      const pendingCount = sorted.filter(b => b.paymentMethod === 'Pay at Hotel' && b.paymentStatus !== 'Paid').length;
-      const revenue = sorted.reduce((sum, b) => sum + (b.paymentStatus === 'Paid' || b.paymentMethod !== 'Pay at Hotel' ? Number(b.total || 0) : 0), 0);
-      document.getElementById('admin-total-bookings').textContent = sorted.length;
-      document.getElementById('admin-pending-count').textContent = pendingCount;
-      document.getElementById('admin-total-revenue').textContent = formatNGN(revenue);
-      const container = document.getElementById('admin-bookings-list');
-      if (!sorted.length) {
-        container.innerHTML = '<p class="text-sm text-palm-900/70 py-6 text-center">No bookings recorded yet.</p>';
-        return;
-      }
-      const rows = sorted.map(b => {
-        const isPaid = b.paymentStatus === 'Paid' || b.paymentMethod !== 'Pay at Hotel';
-        const badge = isPaid
-          ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-semibold">Paid</span>'
-          : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-semibold">Pending</span>';
-        const action = isPaid
-          ? '<span class="text-xs text-palm-900/40">&mdash;</span>'
-          : `<button type="button" onclick="adminMarkPaid('${b.ref}')" class="px-3 py-1 rounded-lg bg-palm-950 text-gold-400 text-[11px] font-semibold hover:bg-palm-800 whitespace-nowrap">Mark Paid</button>`;
-        return `<tr class="border-b border-palm-950/10 last:border-0 text-xs">
-          <td class="py-3 pr-3 font-bold text-palm-950 whitespace-nowrap">${b.ref || '-'}</td>
-          <td class="py-3 pr-3 whitespace-nowrap">${b.name || '-'}<br><span class="text-palm-900/60">${b.guestId || ''}</span></td>
-          <td class="py-3 pr-3 whitespace-nowrap">${b.roomType || '-'}</td>
-          <td class="py-3 pr-3 whitespace-nowrap">${b.checkIn || '-'} &rarr; ${b.checkOut || '-'}</td>
-          <td class="py-3 pr-3 font-bold whitespace-nowrap">${formatNGN(b.total || 0)}</td>
-          <td class="py-3 pr-3 whitespace-nowrap">${b.paymentMethod || '-'}</td>
-          <td class="py-3 pr-3 whitespace-nowrap">${badge}</td>
-          <td class="py-3 text-right">${action}</td>
-        </tr>`;
-      }).join('');
-      container.innerHTML = `<table class="w-full text-left border-collapse">
-        <thead><tr class="border-b border-palm-950/15 text-[11px] uppercase tracking-wider text-palm-900/60">
-          <th class="pb-2.5 pr-3">Ref</th><th class="pb-2.5 pr-3">Guest</th><th class="pb-2.5 pr-3">Room</th>
-          <th class="pb-2.5 pr-3">Dates</th><th class="pb-2.5 pr-3">Total</th><th class="pb-2.5 pr-3">Method</th>
-          <th class="pb-2.5 pr-3">Status</th><th class="pb-2.5 text-right">Action</th>
-        </tr></thead><tbody>${rows}</tbody></table>`;
-    }
-    function adminMarkPaid(ref) {
-      const all = JSON.parse(localStorage.getItem('palmViewBookings') || '[]');
-      const idx = all.findIndex(b => b.ref === ref);
-      if (idx >= 0) {
-        all[idx].paymentStatus = 'Paid';
-        localStorage.setItem('palmViewBookings', JSON.stringify(all));
-        renderAdminDashboard();
-      }
-    }
-
     // Policy Modal
     function openPolicyModal(title) {
       const body = title === 'Privacy Policy'
-        ? 'Palm View Hotel & Suites collects only your name, phone number, and reservation details to manage your stay and generate your Hotel ID. In production, card details are processed directly by a PCI-compliant payment gateway and are never stored by the hotel.'
-        : 'Free cancellation is available up to 24 hours before check-in. Cancellations made within 24 hours of check-in or no-shows may incur a one-night room charge. Pay at Hotel reservations are held until check-in day.';
+        ? 'Palm View Hotel & Suites collects only your name, phone number, and reservation request details to assist with your stay and generate your Hotel ID.'
+        : 'Free cancellation is available up to 24 hours before check-in. Cancellations made within 24 hours of check-in or no-shows may incur a one-night room charge. Room availability is confirmed directly on WhatsApp.';
       document.getElementById('policy-modal-title').textContent = title;
       document.getElementById('policy-modal-body').textContent = body;
       const m = document.getElementById('policy-modal');
@@ -2397,6 +1895,7 @@
       m.classList.remove('flex');
     }
 
+    initDateConstraints();
     window.addEventListener('pagehide', resetAllBookingEntries);
     window.addEventListener('beforeunload', resetAllBookingEntries);
   </script>
